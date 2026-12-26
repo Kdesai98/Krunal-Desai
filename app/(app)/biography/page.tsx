@@ -26,9 +26,11 @@ export default async function BiographyPage() {
       <ImageSection
         image={biographyPage.featuredImage}
         priority
-        navbar
-        bgClassName="bg-gradient-to-b from-black to-transparent to-20% opacity-30"
-      ></ImageSection>
+        halfHeight
+        bgClassName="bg-gradient-to-t from-black/60 to-transparent"
+      >
+        <div className="wild-title"><h1>Biography</h1></div>
+      </ImageSection>
       <div className="w-full max-w-3xl mx-auto p-8 space-y-8 my-10">
         <Image
           src={featherIconDark}

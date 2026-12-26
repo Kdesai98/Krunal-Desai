@@ -13,10 +13,12 @@ export default async function ContactPage() {
     <main>
       <ImageSection
         image={contactPage.featuredImage}
-        navbar
-        objectPosition="object-[37%_center]"
-        bgClassName="bg-gradient-to-b from-black to-transparent to-20% opacity-50"
-      />
+        priority
+        halfHeight
+        bgClassName="bg-gradient-to-t from-black/60 to-transparent"
+      >
+        <div className="wild-title"><h1>Contact</h1></div>
+      </ImageSection>
       <div className="w-full flex flex-col justify-center items-center text-slate-600 pt-12 pb-40">
         <div className="w-full max-w-2xl px-8">
           <ContactForm />

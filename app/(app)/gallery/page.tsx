@@ -1,44 +1,27 @@
-import ImageSection from "@/components/ImageSection";
-import NewsletterSection from "@/components/NewsletterSection";
-import { getGalleryPage } from "@/lib/globals";
-import { getLocations } from "@/lib/locations";
 import Link from "next/link";
+import { getGalleryPage } from "@/lib/globals";
+import Imgix from "@/components/Imgix";
 
 export default async function GalleryHome() {
-  const galleryPage = await getGalleryPage();
-
+  const { locations } = await getGalleryPage();
   return (
-    <main>
-      {galleryPage.locations.map((location, locationIndex) => {
-        if (typeof location === "string") {
-          return;
-        }
-
-        if (typeof location.featuredImage === "string") {
-          return;
-        }
-
-        return (
-          <ImageSection
-            key={locationIndex}
-            image={location.featuredImage}
-            priority={locationIndex === 0 || locationIndex === 1}
-            halfHeight
-            navbar={locationIndex === 0}
-            noTopPadding={locationIndex !== 0}
-            bgClassName={"bg-black opacity-10"}
-          >
-            <Link
-              href={`/gallery/${location.slug}`}
-              className="w-full h-full flex items-end justify-center text-white p-3 hover:scale-105 transition"
-            >
-              <h1 className="text-5xl md:text-7xl lg:text-8xl 2xl:text-9xl text-center mb-10">
-                {location.title.toUpperCase()}
-              </h1>
+    <main className="paper archive">
+      <p className="eyebrow">Photography by Krunal Desai</p>
+      <h1>Gallery</h1>
+      <div className="places">
+        {locations.map((place, i) => {
+          if (typeof place === "string" || !place.slug) return null;
+          const image = place.featuredImage;
+          return (
+            <Link key={place.id} href={"/gallery/" + place.slug}>
+              {typeof image !== "string" && image?.filename &&
+                <Imgix src={image.filename} alt={image.alt} priority={i < 2} fill
+                  sizes="(max-width:720px) 92vw, 46vw" />}
+              <span className="glass action">{place.title} ↗</span>
             </Link>
-          </ImageSection>
-        );
-      })}
+          );
+        })}
+      </div>
     </main>
   );
 }

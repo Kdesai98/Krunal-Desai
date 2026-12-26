@@ -1,4 +1,4 @@
-import Navbar from "./Navbar";
+
 import { Media } from "@/payload/payload-types";
 import Imgix from "./Imgix";
 import { ReactNode } from "react";
@@ -22,7 +22,6 @@ export default function ImageSection({
   bgClassName = "bg-black opacity-20",
   priority,
   halfHeight,
-  navbar,
   noTopPadding,
   variableHeightOnMobile,
   removeBgOnMobile,
@@ -41,7 +40,7 @@ export default function ImageSection({
   return (
     <div className={containerClasses}>
       <div className="w-full h-full relative">
-        {navbar && <Navbar theme="light" />}
+
         {image && (
           <Imgix
             className={
@@ -53,7 +52,7 @@ export default function ImageSection({
             alt={image.alt}
             fill
             style={{ objectFit: "cover" }}
-            placeholder="blur"
+            placeholder={image.blurDataUrl ? "blur" : "empty"}
             blurDataURL={image.blurDataUrl || undefined}
             priority={priority}
             sizes={`(max-aspect-ratio: ${image.width!}/${

@@ -1,6 +1,8 @@
 import "./globals.css";
 import { Baskervville } from "next/font/google";
-import Script from "next/script";
+import Navbar from "@/components/Navbar";
+import { Instrument_Sans } from "next/font/google";
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--sans" });
 
 const baskervville = Baskervville({ subsets: ["latin"], weight: "400" });
 
@@ -15,7 +17,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`bg-stone-100 text-slate-700 ${baskervville.className}`}>{children}</body>
+      <body className={`${sans.variable} ${baskervville.className}`}><Navbar />{children}</body>
     </html>
   );
 }
