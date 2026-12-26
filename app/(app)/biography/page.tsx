@@ -3,7 +3,6 @@ import { getBiographyPage, getFaqPage } from "@/lib/globals";
 import featherIconDark from "@/images/feather-icon-dark.png";
 import Image from "next/image";
 import BodyText from "@/components/BodyText";
-import NewsletterSection from "@/components/NewsletterSection";
 
 export default async function BiographyPage() {
   const biographyPage = await getBiographyPage();
@@ -103,7 +102,6 @@ export default async function BiographyPage() {
           })}
         </div>
       </div>
-      <NewsletterSection />
     </main>
   );
 }

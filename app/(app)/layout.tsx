@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import { Instrument_Sans } from "next/font/google";
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--sans" });
 
-const baskervville = Baskervville({ subsets: ["latin"], weight: "400" });
+const baskervville = Baskervville({ subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata = {
   title: "Krunal Desai - Wildlife Photography",
