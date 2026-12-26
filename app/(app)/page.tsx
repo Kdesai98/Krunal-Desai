@@ -3,6 +3,7 @@ import { photosOf } from "@/lib/photos";
 import Imgix from "@/components/Imgix";
 import Image from "next/image";
 import Link from "next/link";
+import indicator from "./ScrollIndicator.svg";
 import separator from "./FancySeparator.svg";
 import Reveal from "@/components/Reveal";
 import type { Media } from "@/payload/payload-types";
@@ -32,10 +33,10 @@ export default async function Home() {
         <Photograph media={firstSection.featuredImage} priority />
         <div className="identity" data-rise>
           <h1>Krunal Desai</h1>
-          <Image src={separator} alt="" width={310} />
+          <Image src={separator} alt="" width={300} />
           <p>Wildlife Photographer</p>
         </div>
-        <a className="scroll-link" href="#poem">Scroll<span /></a>
+        <a className="scroll-link" href="#poem">Scroll<Image src={indicator} alt="" width={18} /></a>
       </section>
       <section id="poem" aria-label="Poem">
         <Photograph media={secondSection.featuredImage} />

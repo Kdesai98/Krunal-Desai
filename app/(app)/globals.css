@@ -126,11 +126,11 @@ body:has(.viewer[open]) {overflow:hidden}
 #poem p:first-child {align-self:flex-end;text-align:right}
 .peregrine .landscape img {object-position:50% 0%}
 @media(min-width:681px){
- .field .peregrine {min-height:max(100svh, 66.67vw, 690px)}
+ .field .peregrine {min-height:max(100svh, 66.67vw, 780px)}
  .field .journeys {min-height:max(100svh, 60vw, 500px)}
  .field #poem {min-height:max(100svh, 740px)}
 }
-.field-note {display:flex;align-items:center;gap:clamp(16px,2vw,38px);width:min(91%,1080px);margin:4vh auto;color:#272317;font-size:clamp(17px,1.55vw,25px);line-height:1.48}
+.field-note {display:flex;align-items:center;gap:clamp(16px,2vw,38px);width:min(92%,1000px);margin:4vh auto;color:#272317;font-size:clamp(17px,1.55vw,25px);line-height:1.48}
 .headshot {position:relative;width:clamp(108px,11vw,158px);aspect-ratio:1;flex:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff9,0 8px 32px #2c170e22}
 .headshot img {object-position:center 61%}
 .field-note a,.itinerary span {display:inline-block;margin-top:12px;font:500 13px/1.4 var(--sans),sans-serif;letter-spacing:.08em;text-transform:uppercase}
@@ -166,10 +166,46 @@ body:has(.viewer[open]) {overflow:hidden}
  .postage {width:85%;aspect-ratio:1.65;margin:0 auto 14px;border-radius:12px}
  .itinerary h2 {font-size:19px}
 }
+
+/* Match the original homepage's type and spacing. */
+.field {padding:12px;gap:12px}
+.field .opening {min-height:max(460px,calc(100svh - 24px))}
+.mast.opening-nav {inset:12px 32px auto;width:auto;height:80px;font-size:18px;line-height:28px}
+.opening-nav img {width:256px;max-width:34vw;height:auto}
+.opening-nav nav {gap:24px}
+.opening-nav nav a {padding:0}
+.opening-nav nav a:last-child {margin-left:24px}
+.identity {top:max(102px,calc(50% - min(30%, 280px) + 24px))}
+.identity h1 {font-size:36px;line-height:40px;font-weight:400;letter-spacing:0}
+.identity img {width:min(300px,80vw);margin:4px auto}
+.identity p {font-size:24px;line-height:32px}
+.scroll-link {bottom:max(12px,calc(50% - min(30%, 280px) - 24px));font-size:16px;line-height:24px;letter-spacing:0;padding:0}
+.scroll-link img {margin:8px auto 0;width:24px}
+#poem p,.field-note,.itinerary {font-family:var(--libre),Georgia,serif;font-style:normal;font-weight:700}
+#poem p,.field-note {font-size:18px;line-height:2}
+#poem p {max-width:min(78vw, 865px)}
+#poem blockquote {gap:32vh}
+.itinerary h2 {font-size:clamp(18px,1.5vw,24px);font-weight:700}
+.itinerary span,.field-note a {font:400 14px/20px var(--libre),serif;letter-spacing:0;text-transform:none}
+@media(min-width:768px){
+ .opening-nav button {display:none}
+ .opening-nav nav {display:flex;position:static;background:none;color:white;box-shadow:none;padding:0;text-shadow:inherit}
+}
+@media(max-width:767px){
+ .field {padding:0;gap:0}
+ .field .opening {min-height:max(460px,95svh)}
+ .mast.opening-nav {inset:0 12px auto;height:64px}
+ .opening-nav img {width:176px;max-width:52vw}
+ .opening-nav nav {gap:4px}
+ .opening-nav nav a {padding:10px 12px}
+ .opening-nav nav a:last-child {margin-left:0}
+ #poem p,.field-note {font-size:16px;line-height:1.8;font-weight:400}
+ #poem p {max-width:100%}
+}
 @media(prefers-reduced-motion:no-preference){
- .field .rising {opacity:0;transform:translateY(36px);transition:opacity 1.15s ease,transform 1.4s cubic-bezier(.19,1,.22,1)}
- .field .risen {opacity:1;transform:none}
- .field .identity,.field .field-note,#poem p,.field .itinerary a {transition-delay:.18s}
- .field .itinerary a+a {transition-delay:.32s}
+ @keyframes field-rise {from {opacity:0;transform:translateY(30px)} to {opacity:1;transform:none}}
+ .field .risen {animation:field-rise 1.3s cubic-bezier(.19,1,.22,1) backwards}
+ .field .identity,.field .field-note,#poem p,.field .itinerary a {animation-delay:.18s}
+ .field .itinerary a+a {animation-delay:.32s}
  html:has(.field) {scroll-behavior:smooth}
 }

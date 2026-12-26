@@ -13,12 +13,11 @@ export function animatePhotos() {
   }, { threshold: 0.04 });
   const targets = document.querySelectorAll(".field [data-rise]");
   targets.forEach(el => {
-    el.classList.add("rising");
     observer.observe(el);
   });
   return () => {
     observer.disconnect();
-    targets.forEach(el => el.classList.remove("rising", "risen"));
+    targets.forEach(el => el.classList.remove("risen"));
   };
 }
 
